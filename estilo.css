@@ -217,3 +217,7 @@ address { font-style: normal; color: var(--muted) }
   .agency-grid { grid-template-columns: 1fr }
   .agency-award img { width: min(88%, 320px) }
 }
+
+/* Preserva o enquadramento das peças recuperadas na grade do portfólio. */
+.portfolio-gallery .frame { background: #181a1f }
+.portfolio-gallery .frame img { object-fit: contain }

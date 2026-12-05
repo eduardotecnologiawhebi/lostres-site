@@ -35,11 +35,12 @@ function selectCategory(key) {
 function sync() {
   const key = location.hash.slice(1);
   active = entries.findIndex(link => link.dataset.open === key);
+  const category = entries[active]?.closest("[data-category]");
   if (filters.length) {
     const selected = filters.find(link => link.dataset.filter === key);
     const previous = filters.find(link => link.hasAttribute("aria-current"));
     const keep = ["contato", "topo", "principal"].includes(key) && previous;
-    selectCategory((selected || keep || filters[0]).dataset.filter);
+    selectCategory(category?.dataset.category || (selected || keep || filters[0]).dataset.filter);
   }
 
   if (active < 0) {
@@ -51,8 +52,9 @@ function sync() {
   const reading = link.classList.contains("story");
   detail.replaceChildren(link.nextElementSibling.content.cloneNode(true));
   detail.classList.toggle("read", reading);
-  dialog.querySelector(".meta").textContent = reading ? "Novidades" : "Impresso";
-  dialog.querySelector(".count").textContent = (active + 1) + " / " + entries.length;
+  const group = categoryEntries(link);
+  dialog.querySelector(".meta").textContent = reading ? "Novidades" : category?.getAttribute("aria-label") || "Impresso";
+  dialog.querySelector(".count").textContent = (group.indexOf(link) + 1) + " / " + group.length;
   dialog.querySelector(".next").textContent = reading ? "Próxima" : "Próximo";
   if (!dialog.open) {
     document.body.classList.add("locked");
@@ -69,16 +71,24 @@ for (const link of entries) {
     sync();
   });
 }
+function categoryEntries(link) {
+  const category = link.closest("[data-category]");
+  return category ? entries.filter(item => category.contains(item)) : entries;
+}
 function turn(step) {
-  const index = (active + step + entries.length) % entries.length;
-  history.replaceState(history.state, "", entries[index].hash);
+  const link = entries[active];
+  const group = categoryEntries(link);
+  const index = (group.indexOf(link) + step + group.length) % group.length;
+  history.replaceState(history.state, "", group[index].hash);
   sync();
 }
 function closeViewer() {
   if (history.state?.viewer) history.back();
   else {
     // Quem veio de outra página pode fechar a matéria e continuar no índice.
-    history.replaceState(null, "", location.href.split("#")[0]);
+    const category = entries[active]?.closest("[data-category]");
+    const hash = category ? "#" + category.dataset.category : "";
+    history.replaceState(null, "", location.href.split("#")[0] + hash);
     sync();
   }
 }
