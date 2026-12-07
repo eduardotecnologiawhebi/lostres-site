@@ -221,3 +221,21 @@ address { font-style: normal; color: var(--muted) }
 /* Preserva o enquadramento das peças recuperadas na grade do portfólio. */
 .portfolio-gallery .frame { background: #181a1f }
 .portfolio-gallery .frame img { object-fit: contain }
+
+/* Contato por WhatsApp */
+.whatsapp-fixo {
+  position: fixed;
+  z-index: 10;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  background: #25d366;
+  color: #052614;
+  border-radius: 50%;
+  box-shadow: 0 4px 20px #0008;
+}
+.whatsapp-fixo:hover { background: #6dec9e }
+footer { padding-bottom: max(6.5rem, 5vw) }
