@@ -64,25 +64,13 @@
   opacity: var(--clarao, 0);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .hero-abertura:has(.paralaxe-pronta) {
-    overflow: clip;
-  }
-  .hero-abertura:has(.paralaxe-pronta)::after {
-    content: "";
-    display: block;
-    height: 48svh;
-  }
-  .hero-abertura:has(.paralaxe-pronta) .poster {
-    position: sticky;
-    top: 0;
-  }
-}
 @media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
-  .hero-abertura:has(.paralaxe-pronta)::after {
-    height: 36svh;
-  }
-  .hero-abertura .art {
-    left: 58%;
+  .hero-abertura .art { left: 58% }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-abertura .message h1 {
+    transform-origin: left bottom;
+    transform: scale(var(--frase-escala, 1));
   }
 }

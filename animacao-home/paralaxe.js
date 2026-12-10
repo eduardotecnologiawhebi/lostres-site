@@ -2,6 +2,9 @@
 
 const abertura = document.querySelector(".hero-abertura");
 const cartaz = abertura.querySelector(".poster");
+const frase = cartaz.querySelector(".message h1");
+const linhaInicial = frase.querySelector(".dose");
+let escalaFrase = 1;
 const arte = abertura.querySelector(".art-paralaxe");
 const movimentoReduzido = matchMedia("(prefers-reduced-motion: reduce)");
 const telaPequena = matchMedia("(max-width: 640px)");
@@ -13,15 +16,26 @@ function limitar(valor) {
 
 function atualizarCamadas() {
   quadro = 0;
-  if (movimentoReduzido.matches) return;
+  if (movimentoReduzido.matches) {
+    escalaFrase = 1;
+    cartaz.style.removeProperty("--frase-escala");
+    return;
+  }
   const limites = abertura.getBoundingClientRect();
   if (limites.bottom < 0 || limites.top > innerHeight) return;
 
-  const percurso = Math.max(1, abertura.clientHeight - cartaz.offsetHeight);
+  const percurso = Math.max(1, abertura.clientHeight);
   const progresso = limitar(-limites.top / percurso);
   const aberturaRapida = limitar((progresso - 0.04) / 0.32);
   const ruptura = 1 - (1 - aberturaRapida) ** 3;
-  const expansao = 0.8 * ruptura + 0.2 * progresso;
+  const expansao = 0.42 * ruptura + 0.58 * progresso;
+  // Desfaz a escala atual na medição para localizar onde a linha em tamanho
+  // normal tocaria o topo, inclusive quando o visitante rola de volta.
+  const baseFrase = frase.getBoundingClientRect().bottom;
+  const topoNatural = baseFrase +
+    (linhaInicial.getBoundingClientRect().top - baseFrase) / escalaFrase;
+  const etapaFrase = limitar(-topoNatural / (percurso * 0.29));
+  const movimentoFrase = etapaFrase ** 2 * (3 - 2 * etapaFrase);
   const pulso = 4 * ruptura * (1 - ruptura);
   const intensidade = telaPequena.matches ? 0.68 : 1;
 
@@ -38,6 +52,8 @@ function atualizarCamadas() {
     "--pigmento-luz": 1 + 0.32 * pulso,
     "--clarao": 0.43 * pulso
   };
+  escalaFrase = 1 - movimentoFrase * (telaPequena.matches ? 0.29 : 0.36);
+  cartaz.style.setProperty("--frase-escala", escalaFrase);
   for (const [nome, valor] of Object.entries(valores)) {
     arte.style.setProperty(nome, valor);
   }
