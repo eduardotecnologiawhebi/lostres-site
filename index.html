@@ -72,6 +72,8 @@
 }
 </script>
 <link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="animacao-home/paralaxe.css">
+<script defer src="animacao-home/paralaxe.js"></script>
 <script defer src="interacoes.js"></script>
 </head>
 <body id="topo">
@@ -91,9 +93,17 @@
   </div>
 </header>
 <main id="principal">
-<section class="hero">
+<section class="hero hero-abertura">
  <div class="wrap poster">
-  <div class="art" aria-hidden="true"><img fetchpriority="high" src="assets/dose.webp" alt=""></div>
+  <div class="art art-paralaxe" aria-hidden="true">
+   <img class="arte-original" fetchpriority="high" src="assets/dose.webp" width="1254" height="1254" alt="">
+   <div class="camadas">
+    <img class="pigmento" src="animacao-home/pigmento.webp" width="1254" height="1254" alt="">
+    <div class="clarão"></div>
+    <div class="metade metade-azul"><img class="capsula" src="assets/dose.webp" width="1254" height="1254" alt=""></div>
+    <div class="metade metade-cromada"><img class="capsula" src="assets/dose.webp" width="1254" height="1254" alt=""></div>
+   </div>
+  </div>
   <div class="message">
    <h1><span class="pre">Publicidade, propaganda e marketing</span>
    <span class="dose">Na dose</span>

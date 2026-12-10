@@ -1,0 +1,88 @@
+/* A composição original cobre o carregamento e o modo de movimento reduzido. */
+.art-paralaxe img {
+  animation: none;
+}
+.camadas {
+  display: none;
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 94%, transparent),
+    linear-gradient(0deg, transparent, #000 7%);
+  mask-composite: intersect;
+}
+.art-paralaxe .camadas img {
+  position: absolute;
+  inset: 0;
+  mask-image: none;
+}
+.capsula {
+  /* Contorno da cápsula na composição original de 1254 × 1254 px. */
+  clip-path: polygon(
+    12.4% 78.4%, 12.8% 74%, 14.6% 69.3%, 17.4% 64.5%,
+    24.8% 55.9%, 34.2% 45.5%, 39.2% 40.1%, 47.6% 31%,
+    56% 22.2%, 63.6% 14.3%, 68.1% 10.9%, 71.9% 9.3%, 75.5% 8.6%,
+    79.3% 8.9%, 82.6% 10.1%, 85.4% 12.4%, 87.2% 15.8%, 88.2% 19.9%,
+    88.4% 23.9%, 87.4% 28.1%, 85.3% 32.2%, 82.7% 35.8%, 77% 42.3%,
+    68.7% 51.3%, 61.1% 60.1%, 53.2% 69.6%, 45% 79%, 37.3% 87.3%,
+    33.3% 89.6%, 29.3% 90.6%, 25.3% 90.7%, 21.3% 89.8%, 17.7% 88.2%,
+    15.1% 85.4%, 13.3% 82.1%
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  .paralaxe-pronta .camadas { display: block }
+  .paralaxe-pronta .arte-original { visibility: hidden }
+}
+
+/* Cada metade conserva o recorte externo e separa a arte na diagonal da emenda. */
+.metade {
+  position: absolute;
+  inset: 0;
+}
+.metade-azul {
+  clip-path: polygon(0 0, 100% 0, 100% 95%, 0 6%);
+  transform: translate3d(var(--azul-x, 0%), var(--azul-y, 0%), 0)
+    rotate(var(--azul-angulo, 0deg));
+  transform-origin: 66% 33%;
+}
+.metade-cromada {
+  clip-path: polygon(0 5.8%, 100% 94.8%, 100% 100%, 0 100%);
+  transform: translate3d(var(--cromo-x, 0%), var(--cromo-y, 0%), 0)
+    rotate(var(--cromo-angulo, 0deg));
+  transform-origin: 33% 67%;
+}
+.art-paralaxe .pigmento {
+  mask-image: radial-gradient(ellipse 72% 70%, #000 54%, transparent 100%);
+  transform: translate3d(0, var(--pigmento-y, 0%), 0)
+    scale(var(--pigmento-escala, 1)) rotate(var(--pigmento-angulo, 0deg));
+  filter: brightness(var(--pigmento-luz, 1));
+}
+.clarão {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 23% 20% at 51% 50%, #8bd3ff 0%, #167aff 36%, transparent 90%);
+  mix-blend-mode: screen;
+  opacity: var(--clarao, 0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-abertura:has(.paralaxe-pronta) {
+    overflow: clip;
+  }
+  .hero-abertura:has(.paralaxe-pronta)::after {
+    content: "";
+    display: block;
+    height: 48svh;
+  }
+  .hero-abertura:has(.paralaxe-pronta) .poster {
+    position: sticky;
+    top: 0;
+  }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .hero-abertura:has(.paralaxe-pronta)::after {
+    height: 36svh;
+  }
+  .hero-abertura .art {
+    left: 58%;
+  }
+}
