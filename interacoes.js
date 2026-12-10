@@ -18,6 +18,52 @@ window.addEventListener("pageshow", collapse);
 
 const filters = [...document.querySelectorAll("[data-filter]")];
 const sections = [...document.querySelectorAll("[data-category]")];
+// Escolhe os destaques antes de registrar os links da galeria.
+function variarDestaques() {
+  const catalogo = document.querySelector("#catalogo-destaques");
+  if (!catalogo) return;
+
+  const cards = [...document.querySelectorAll("#projetos .piece")];
+  const projetos = JSON.parse(catalogo.textContent);
+  const hash = location.hash.slice(1);
+  const projetoDireto = projetos.find(([id]) => id === hash);
+  const escolhidos = projetoDireto ? [projetoDireto] : [];
+  let anteriores = [];
+  const chave = "los3-projetos-home";
+  try {
+    anteriores = JSON.parse(sessionStorage.getItem(chave) || "[]");
+  } catch {
+    // A rotação funciona também com o armazenamento indisponível.
+  }
+  const livres = projetos.filter(item => item !== projetoDireto && !anteriores.includes(item[0]));
+  const candidatos = livres.length >= cards.length ? livres : projetos.filter(item => item !== projetoDireto);
+
+  while (escolhidos.length < cards.length && candidatos.length) {
+    const indice = Math.floor(Math.random() * candidatos.length);
+    escolhidos.push(candidatos.splice(indice, 1)[0]);
+  }
+  try {
+    sessionStorage.setItem(chave, JSON.stringify(escolhidos.map(([id]) => id)));
+  } catch {
+    // A seleção desta visita já está pronta.
+  }
+
+  cards.forEach((card, i) => {
+    const [id, imagem, titulo] = escolhidos[i];
+    card.dataset.open = id;
+    card.href = "#" + id;
+    card.querySelector("img").src = imagem;
+    card.querySelector("h3").textContent = titulo;
+    const detalhe = card.nextElementSibling.content;
+    const ampliacao = detalhe.querySelector("img");
+    ampliacao.src = imagem;
+    ampliacao.alt = titulo;
+    detalhe.querySelector("h2").textContent = titulo;
+  });
+}
+
+variarDestaques();
+
 const entries = [...document.querySelectorAll("[data-open]")];
 const dialog = document.querySelector("dialog");
 const detail = dialog.querySelector(".detail");
