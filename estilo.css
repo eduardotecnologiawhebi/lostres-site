@@ -239,3 +239,28 @@ address { font-style: normal; color: var(--muted) }
 }
 .whatsapp-fixo:hover { background: #6dec9e }
 footer { padding-bottom: max(6.5rem, 5vw) }
+
+/* Botão fixo do WhatsApp */
+.whatsapp-fixo,
+.whatsapp-fixo:hover {
+  color: #fff;
+  background: #087943;
+}
+.whatsapp-fixo:hover {
+  background: #066638;
+}
+@keyframes chamar-whatsapp {
+  0%, 13%, 100% { transform: none; }
+  3% { transform: scale(1.12) rotate(-9deg); }
+  6% { transform: scale(1.08) rotate(8deg); }
+  9% { transform: scale(1.04) rotate(-4deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .whatsapp-fixo {
+    animation: chamar-whatsapp 12s 5s infinite;
+  }
+  .whatsapp-fixo:hover,
+  .whatsapp-fixo:focus-visible {
+    animation: none;
+  }
+}
