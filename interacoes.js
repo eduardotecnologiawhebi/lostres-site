@@ -29,7 +29,7 @@ function variarDestaques() {
   const projetoDireto = projetos.find(([id]) => id === hash);
   const escolhidos = projetoDireto ? [projetoDireto] : [];
   let anteriores = [];
-  const chave = "los3-projetos-home";
+  const chave = "previa-los3-projetos";
   try {
     anteriores = JSON.parse(sessionStorage.getItem(chave) || "[]");
   } catch {
@@ -49,8 +49,9 @@ function variarDestaques() {
   }
 
   cards.forEach((card, i) => {
-    const [id, imagem, titulo] = escolhidos[i];
+    const [id, imagem, titulo, tipo] = escolhidos[i];
     card.dataset.open = id;
+    card.querySelector("small").textContent = tipo;
     card.href = "#" + id;
     card.querySelector("img").src = imagem;
     card.querySelector("h3").textContent = titulo;
@@ -99,7 +100,7 @@ function sync() {
   detail.replaceChildren(link.nextElementSibling.content.cloneNode(true));
   detail.classList.toggle("read", reading);
   const group = categoryEntries(link);
-  dialog.querySelector(".meta").textContent = reading ? "Novidades" : category?.getAttribute("aria-label") || "Impresso";
+  dialog.querySelector(".meta").textContent = reading ? "Novidades" : category?.getAttribute("aria-label") || link.querySelector("small")?.textContent || "Portfólio";
   dialog.querySelector(".count").textContent = (group.indexOf(link) + 1) + " / " + group.length;
   dialog.querySelector(".next").textContent = reading ? "Próxima" : "Próximo";
   if (!dialog.open) {
